@@ -165,7 +165,6 @@ svg .t{font-weight:700;fill:#111;font-size:13px}
 .pub .y{align-self:start;text-align:center;font-weight:700;font-size:13px;border-radius:6px;padding:4px 0;background:var(--red);color:#fff}
 .pub b{font-size:15px;line-height:1.35;display:block}
 .pub p{margin:4px 0 0;font-size:13px;color:var(--g)}.pub .nt{display:block;margin-top:4px;font-style:italic}.pub em{color:var(--red)}.pub a{color:var(--mid)}.pub a:hover{color:var(--red)}
-.count{color:var(--g);font-size:13.5px;margin-top:14px}
 
 /* team */
 .pi{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:26px;align-items:center;margin-top:28px}
@@ -212,7 +211,6 @@ footer h4{margin:0 0 10px;color:var(--mid);font-size:11.5px;letter-spacing:.2em}
 
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-.note{position:fixed;left:16px;bottom:16px;background:var(--k);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;z-index:70;opacity:.9}
 @media (max-width:980px){
  nav a.l{display:none} h1{font-size:52px;white-space:normal} h2{font-size:34px}
  .hero .grid,.split,.work,.half,.pi,footer .wrap{grid-template-columns:1fr}
@@ -388,7 +386,6 @@ footer h4{margin:0 0 10px;color:var(--mid);font-size:11.5px;letter-spacing:.2em}
   <div class="sel rv" id="sel"></div>
   <div class="head rv" style="margin-top:56px"><h2 style="font-size:32px">All publications</h2><div class="filters" id="filters"></div></div>
   <div class="card plist rv" id="plist"></div>
-  <div class="count" id="count"></div>
  </div>
 </section>
 
@@ -474,8 +471,6 @@ footer h4{margin:0 0 10px;color:var(--mid);font-size:11.5px;letter-spacing:.2em}
   <div><h4>CONTACT</h4><a href="mailto:kreimer@cabm.rutgers.edu">kreimer@cabm.rutgers.edu</a><a>848-445-9809</a><a href="https://scholar.google.com/citations?user=A0CGgTkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/KreimerLab" target="_blank" rel="noopener">GitHub</a></div>
  </div>
 </footer>
-<div class="note">Design preview · sample content</div>
-
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const NS = "http://www.w3.org/2000/svg";
@@ -556,7 +551,6 @@ const YEARS = ["All years", "2026", "2025", "2024", "2023", "2022", "Earlier"];
 function renderPubs(f) {
   const list = rest.filter((p) => f === "All years" ? true : f === "Earlier" ? p.y < 2022 : String(p.y) === f);
   $("#plist").innerHTML = list.map((p) => `<div class="pub"><div class="y">${p.y}</div><div><b>${p.t}</b><p>${boldA(p.a)}. <em>${p.j}</em> &nbsp;<a href="https://doi.org/${p.d}" target="_blank" rel="noopener">doi:${p.d}</a>${p.n ? `<span class="nt">${p.n}</span>` : ""}</p></div></div>`).join("") || '<div class="pub"><div></div><div>No publications in this year.</div></div>';
-  $("#count").textContent = `Showing ${list.length} of ${rest.length} publications, plus the six selected above.`;
   $$("#filters button").forEach((b) => b.classList.toggle("on", b.textContent === f));
 }
 $("#filters").innerHTML = YEARS.map((y) => `<button type="button">${y}</button>`).join("");

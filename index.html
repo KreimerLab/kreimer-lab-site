@@ -48,12 +48,13 @@ nav .btn{padding:9px 20px;font-size:14px}
 /* hero */
 .hero{padding:38px 0 56px}
 .hero .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
-.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:700;letter-spacing:.06em}
-h1{font-size:58px;margin:20px 0 18px}
+.tag{display:block;width:max-content;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:10.5px;line-height:1.2;font-weight:700;letter-spacing:.05em;text-align:left}
+h1{font-size:58px;margin:14px 0 18px}
 h1 span{color:var(--red);display:block}
 .hero p{font-size:19px;color:var(--g);max-width:520px;margin:0 0 26px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.helix{display:flex;align-items:center;gap:5px;height:90px;margin-top:38px}
+.cta{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,230px)}
+.cta .btn{width:100%;justify-content:center}
+.helix{display:flex;align-items:center;justify-content:space-between;gap:0;width:min(100%,230px);height:90px;margin-top:28px}
 .helix i{display:block;width:5px;border-radius:3px;background:var(--k);animation:wave 2.6s ease-in-out infinite}
 .helix i.r{background:var(--red)}
 @keyframes wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
@@ -161,12 +162,10 @@ svg .t{font-weight:700;fill:#111;font-size:13px}
 .filters button:hover{border-color:var(--k)}
 .filters button.on{background:var(--k);color:#fff;border-color:var(--k)}
 .plist{margin-top:18px;padding:6px 26px}
-.pub{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);animation:fade .35s ease}
-.pub:first-child{border-top:0}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--red);animation:fade .35s ease}
 .pub .y{align-self:start;text-align:center;font-weight:700;font-size:13px;border-radius:6px;padding:4px 0;background:var(--red);color:#fff}
 .pub b{font-size:15px;line-height:1.35;display:block}
 .pub p{margin:4px 0 0;font-size:13px;color:var(--g)}.pub .nt{display:block;margin-top:4px;font-style:italic}.pub em{color:var(--red)}.pub a{color:var(--mid)}.pub a:hover{color:var(--red)}
-.selected-pub{border-left:4px solid var(--red);padding-left:12px}
 
 /* team */
 .pi{display:grid;grid-template-columns:170px 1fr;gap:32px;padding:26px;align-items:center;margin-top:28px}
